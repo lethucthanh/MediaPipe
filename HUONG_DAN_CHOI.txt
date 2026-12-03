@@ -1,0 +1,129 @@
+HUONG DAN CHOI - CHIEN BINH KHONG GIAN
+=======================================
+
+1. GIOI THIEU
+--------------
+Dieu khien may bay khong gian, tieu diet ke dich, thu thap EXP, len cap va chon buff.
+Game co 3 man. Man 3 la man cuoi: tieu diet du quai thuong de goi Boss, sau do danh bai Boss de chien thang.
+
+2. DIEU KHIEN BANG WEBCAM
+-------------------------
+TAY TRAI - DI CHUYEN:
+- Dua tay sang trai/phai: may bay di chuyen trai/phai.
+- Dua tay len/xuong: may bay di chuyen len/xuong.
+- Game theo doi tam long ban tay bang MediaPipe.
+
+TAY PHAI - KY NANG:
+- Xoe ban tay: Ban laser lien tuc.
+- Nam dam: Bat khien bao ve.
+- Chop ngon cai va ngon tro: Ban ten lua truy duoi.
+- Giu 3 ngon tay: Su dung set nang luong.
+- Giu 4 ngon tay: Su dung bom khong gian.
+- Vuot nhanh tay sang trai/phai: Dich chuyen ne dan.
+
+- Bam ESC de thoat game.
+- Neu game co hien phim tat tren man hinh, co the dung phim tat de kiem tra khi webcam gap loi.
+
+LUU Y KHI DUNG WEBCAM:
+- Dat webcam truoc mat, du anh sang.
+- De ca hai ban tay nam trong khung hinh va khong che khuat nhau.
+- Kiem tra nhan Left/Right neu hinh webcam dang lat guong.
+- Ky nang co hoi chieu; doi ky nang san sang truoc khi kich hoat lai.
+
+3. CAC KY NANG NGUOI CHOI
+-------------------------
+LASER KEP
+- Cach dung: Xoe ban tay phai.
+- Tac dung: Ban hai luong laser len phia tren.
+- Toc do ban de xuat: 0,3 giay/lan.
+
+KHIEN NANG LUONG
+- Cach dung: Nam dam tay phai.
+- Tac dung: Chan sat thuong trong 3 giay.
+- Hoi chieu de xuat: 10 giay.
+
+TEN LUA TRUY DUOI
+- Cach dung: Chop ngon cai va ngon tro tay phai.
+- Tac dung: Phong ten lua tim muc tieu gan nhat.
+- Sat thuong de xuat: 50.
+- Hoi chieu de xuat: 5 giay.
+
+SET NANG LUONG
+- Cach dung: Giu 3 ngon tay phai.
+- Tac dung: Tan cong nhieu ke dich.
+- Sat thuong de xuat: 35 moi muc tieu.
+- Hoi chieu de xuat: 12 giay.
+
+BOM KHONG GIAN
+- Cach dung: Giu 4 ngon tay phai.
+- Tac dung: Tao vu no dien rong quanh may bay.
+- Sat thuong de xuat: 100 doi voi quai thuong.
+- Hoi chieu de xuat: 20 giay.
+
+DICH CHUYEN
+- Cach dung: Vuot nhanh tay phai sang trai hoac phai.
+- Tac dung: Luot nhanh de ne dan va va cham.
+- Hoi chieu de xuat: 8 giay.
+
+TUYET KY - HUY DIET THIEN HA
+- Dieu kien: Thanh nang luong Ultimate dat 100%.
+- Cach kich hoat: Bam nut Ultimate tren giao dien hoac phim tat duoc hien thi trong game.
+- Tac dung: Gay sat thuong lon len quai va Boss.
+- Khong nen dung xoe ban tay de kich hoat Ultimate neu xoe tay dang duoc gan cho laser.
+
+4. EXP, LEVEL VA BUFF
+---------------------
+- Tieu diet ke dich de nhan EXP.
+- Khi thanh EXP day, nguoi choi len cap.
+- Khi len cap, chon 1 buff trong cac lua chon hien tren man hinh.
+
+CAC BUFF DE XUAT:
+- Tang sat thuong: +20% sat thuong.
+- Tang toc do ban: Ban nhanh hon 20%.
+- Tang mau: +20 mau toi da.
+- Giam hoi chieu: Giam 15% thoi gian hoi chieu.
+- Tang toc do di chuyen: +15% toc do.
+- Laser ba nong: Ban 3 luong laser.
+- Khien nang cap: Tang 2 giay thoi gian khien.
+- Ten lua doi: Ban 2 ten lua moi lan kich hoat.
+
+5. CAC MAN CHOI
+----------------
+MAN 1 - VANH DAI KHONG GIAN
+- Muc tieu: Tieu diet 40 quai.
+- Toi da de xuat: 5 quai xuat hien cung luc.
+- Do kho: De.
+
+MAN 2 - CAN CU QUAN DICH
+- Muc tieu: Tieu diet 80 quai.
+- Toi da de xuat: 8 quai xuat hien cung luc.
+- Do kho: Trung binh.
+- Co them quai boc giap va quai ban dan.
+
+MAN 3 - DE CHE BONG TOI
+- Muc tieu: Tieu diet 120 quai thuong.
+- Toi da de xuat: 10 quai xuat hien cung luc.
+- Do kho: Kho.
+- Khi tieu diet du 120 quai thuong, Boss cuoi xuat hien.
+- Danh bai Boss de chien thang.
+
+6. ME0 DANH BOSS
+----------------
+- Quan sat mau Boss va ne cac loat dan.
+- Dung khien khi Boss tan cong manh.
+- Dung ten lua, set va bom khi Boss nam trong tam tan cong.
+- Theo doi thanh mau Boss tren man hinh.
+- Boss het mau: chien thang.
+
+7. ME0 CHOI HI0U QUA
+--------------------
+- Luon di chuyen de tranh dung yen mot cho.
+- Uu tien tieu diet quai ban dan va quai toc do cao.
+- Khong lang phi ky nang khi khong co muc tieu phu hop.
+- Chon buff theo tinh huong: tang sat thuong de ha quai nhanh; tang mau va khien de song sot;
+  giam hoi chieu neu thuong xuyen su dung ky nang.
+- Neu webcam nhan dien khong chinh xac, kiem tra anh sang, khoang cach va vi tri hai tay.
+
+GHI CHU:
+Cac thong so sat thuong, hoi chieu va so luong quai trong tai lieu la thong so thiet ke de xuat.
+Neu code game thuc te co gia tri khac, hay uu tien thong so dang hien thi trong game.
