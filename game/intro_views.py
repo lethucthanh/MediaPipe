@@ -1,6 +1,6 @@
 """
 Giao dien Huong Dan, Ho So Vat Pham, Ho So Nhan Vat & Quai Vat
-va trinh chieu Cot Truyen cho KẺ SĂN ALIEN – DI SẢN HƯ VÔ.
+va trinh chieu Cot Truyen cho HUNTER ALIEN.
 """
 
 import math
@@ -80,7 +80,7 @@ def _draw_scrollbar(renderer, viewport, scroll_y, max_scroll):
 
 def draw_intro_menu(renderer, state, mouse_pos=None):
     mp = mouse_pos or (-1, -1)
-    _draw_header(renderer, "HỒ SƠ NHIỆM VỤ & NHÂN VẬT – DI SẢN HƯ VÔ", mp, show_back=False)
+    _draw_header(renderer, "HUNTER ALIEN – HỒ SƠ NHIỆM VỤ & HƯỚNG DẪN", mp, show_back=False)
     renderer.draw_center(
         "Tra cứu điều khiển MediaPipe, 5 kỹ năng, vật phẩm, quái vật & hồ sơ nhân vật Di Sản Hư Vô",
         130,
@@ -106,7 +106,7 @@ def draw_intro_menu(renderer, state, mouse_pos=None):
 
 
 def draw_how_to_play(renderer, state, mouse_pos=None):
-    _draw_header(renderer, "HƯỚNG DẪN ĐIỀU KHIỂN & CHẾ ĐỘ AI SCANNER", mouse_pos)
+    _draw_header(renderer, "HUNTER ALIEN – HƯỚNG DẪN ĐIỀU KHIỂN & AI SCANNER", mouse_pos)
     vp = pygame.Rect(40, 96, WIDTH - 80, HEIGHT - 126)
     prev_clip = renderer.screen.get_clip()
     renderer.screen.set_clip(vp)

@@ -114,6 +114,7 @@ class GameState:
         self.particles = []
         self.floating_texts = []
         self.map_kills_by_type = {"alien_grunt": 0, "alien_ranged": 0, "alien_runner": 0, "alien_tank": 0}
+        self.counted_dead_enemy_ids = set()
         self.map_items_collected = {k: 0 for k in MISSION_ITEM_ORDER}
         self.map_rescued_crew = set()
         self.map_completed_repairs = set()
@@ -494,6 +495,7 @@ class GameState:
 
         # 2. Reset tien trinh nhiem vu RIENG cua man choi nay (KHONG anh huong man khac, KHONG khoa lai man da mo)
         self.map_kills_by_type = {"alien_grunt": 0, "alien_ranged": 0, "alien_runner": 0, "alien_tank": 0}
+        self.counted_dead_enemy_ids = set()
         self.map_items_collected = {k: 0 for k in MISSION_ITEM_ORDER}
         self.map_rescued_crew = set()
         self.map_completed_repairs = set()
@@ -622,6 +624,9 @@ class GameState:
         if not self.pending_monster_spawns or self.station_map is None:
             return
         if self.boss_spawned or self.stage_phase != "CLEARING_ENEMIES":
+            return
+        if self.is_map_kills_completed():
+            self.pending_monster_spawns.clear()
             return
         if self.game_state != "playing" or self.player_dead_timer_ms > 0:
             return
@@ -865,7 +870,17 @@ class GameState:
     def destroy_enemy(self, enemy):
         if enemy is None or enemy.get("dead") or enemy not in self.enemies:
             return
+        eid = enemy.get("id")
+        if eid is not None and eid in self.counted_dead_enemy_ids:
+            enemy["dead"] = True
+            enemy["hp"] = 0.0
+            if enemy in self.enemies:
+                self.enemies.remove(enemy)
+            return
         enemy["dead"] = True
+        enemy["hp"] = 0.0
+        if eid is not None:
+            self.counted_dead_enemy_ids.add(eid)
         ex, ey = enemy["rect"].center
         mtype = enemy["type"]
         self.dying_enemies.append({
@@ -970,6 +985,24 @@ class GameState:
         return True
 
     # -------------------- TIEN TRINH NHIEM VU & DIEU KIEN HOAN THANH --------------------
+    def get_map_kill_progress(self):
+        """Tra ve (da_tieu_diet, yeu_cau) theo muc tieu quai thuong cua man hien tai."""
+        if self.station_map is None:
+            return 0, 0
+        req_kills = self.station_map.objectives.get("kills", {})
+        req_total = sum(int(v) for v in req_kills.values())
+        cur_total = sum(min(int(v), int(self.map_kills_by_type.get(k, 0))) for k, v in req_kills.items())
+        return cur_total, req_total
+
+    def is_map_kills_completed(self):
+        """Kiem tra da tieu diet du so luong quai thuong yeu cau cua man hien tai hay chua."""
+        if self.station_map is None:
+            return False
+        req_kills = self.station_map.objectives.get("kills", {})
+        if not req_kills:
+            return True
+        return all(self.map_kills_by_type.get(mtype, 0) >= req for mtype, req in req_kills.items())
+
     def get_mission_checklist(self):
         """Tra ve danh sach chi tiet tung muc tieu nhiem vu cua ban do hien tai + ty le tien do (0..1)."""
         if self.station_map is None:
@@ -1183,10 +1216,9 @@ class GameState:
         if cb == "finish_boss":
             self.active_boss = None
             self.finisher_cutscene = None
+            self.battle_state = "PLAYING"
             if self.check_mission_completed():
                 self.battle_state = "VICTORY"
-            else:
-                self.battle_state = "PLAYING"
 
     def update_dialogue(self, dt_ms):
         """Cap nhat hieu ung go chu va thoi gian hien thi hop thoai Anime."""

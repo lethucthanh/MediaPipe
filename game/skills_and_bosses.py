@@ -144,9 +144,13 @@ def check_and_spawn_stage_boss(state, now):
         return False
     if getattr(state, "boss_spawned", False):
         return False
-    # Khong bao gio sinh Boss khi con bat ky quai thuong nao song hoac cho spawn
-    if len(state.enemies) > 0 or len(state.pending_monster_spawns) > 0:
+    if not state.is_map_kills_completed():
         return False
+    # Khong bao gio sinh Boss khi con bat ky quai thuong nao song
+    if len(state.enemies) > 0:
+        return False
+    if len(state.pending_monster_spawns) > 0:
+        state.pending_monster_spawns.clear()
     boss_id = smap.objectives.get("boss")
     if not boss_id or boss_id == "training_dummy":
         return False

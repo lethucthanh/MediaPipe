@@ -15,18 +15,40 @@
     "scientist"
   ],
   "inventory": {
-    "access_card": 10,
-    "energy_cell": 11,
-    "repair_component": 7,
-    "data_module": 10,
-    "medical_kit": 9,
-    "communication_device": 4,
-    "navigation_chip": 12
+    "access_card": 2,
+    "energy_cell": 4,
+    "repair_component": 1,
+    "data_module": 2,
+    "medical_kit": 1,
+    "communication_device": 2,
+    "navigation_chip": 4
   },
   "level_records": {
+    "3": {
+      "completed": true,
+      "kills": 20,
+      "items": {
+        "communication_device": 1,
+        "navigation_chip": 1
+      },
+      "rescued": [
+        "scientist"
+      ]
+    },
+    "1": {
+      "completed": true,
+      "kills": 9,
+      "items": {
+        "access_card": 1,
+        "data_module": 1
+      },
+      "rescued": [
+        "security_officer"
+      ]
+    },
     "2": {
       "completed": true,
-      "kills": 50,
+      "kills": 15,
       "items": {
         "energy_cell": 1,
         "repair_component": 1
@@ -44,28 +66,6 @@
       },
       "rescued": []
     },
-    "1": {
-      "completed": true,
-      "kills": 9,
-      "items": {
-        "access_card": 1,
-        "data_module": 1
-      },
-      "rescued": [
-        "security_officer"
-      ]
-    },
-    "3": {
-      "completed": true,
-      "kills": 50,
-      "items": {
-        "communication_device": 1,
-        "navigation_chip": 1
-      },
-      "rescued": [
-        "scientist"
-      ]
-    },
     "5": {
       "completed": true,
       "kills": 4,
@@ -76,7 +76,7 @@
     }
   },
   "play_mode": "player",
-  "total_kills": 716,
+  "total_kills": 105,
   "total_scanned_items": 0,
   "has_seen_intro_story": true,
   "low_fx_mode": false

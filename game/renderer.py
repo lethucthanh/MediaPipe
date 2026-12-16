@@ -1663,6 +1663,7 @@ class Renderer:
                 ry = ly + (idx // 2) * 24
                 pygame.draw.circle(self.screen, col, (lx + 5, ry + 7), 4)
                 self.draw_text(lbl, lx + 15, ry, WHITE, self.hud_tiny)
+            self._draw_kill_progress_box(state, rx + 8, ly + 82, max_w - 16)
 
         elif active_tab == "mission":
             rows, progress_ratio = state.get_mission_checklist()
@@ -1677,7 +1678,10 @@ class Renderer:
             if fw > 0:
                 pygame.draw.rect(self.screen, GREEN if pct >= 100 else CYAN, (bar_rect.x + 2, bar_rect.y + 2, fw, 10), border_radius=3)
             pygame.draw.rect(self.screen, CYAN, bar_rect, 1, border_radius=4)
-            my = content_y + 76
+            my = content_y + 72
+            kill_box_h = self._draw_kill_progress_box(state, rx + 8, my, max_w - 16)
+            if kill_box_h > 0:
+                my += kill_box_h + 10
             for r in rows:
                 mark = "[OK]" if r["done"] else "[..]"
                 col = GREEN if r["done"] else WHITE
@@ -1757,6 +1761,33 @@ class Renderer:
         self.draw_text_fit(f"SKILL: {det_sname}", foot.x + 8, foot.y + 46, max_w - 16, CYAN if det_sid > 0 else WHITE, self.hud_tiny)
         self.draw_text(f"STATUS: {det_status}", foot.x + 8, foot.y + 64, st_col, self.hud_tiny_bold)
         self.draw_text("[O] Scanner • [M] Medkit", foot.x + 8, foot.y + 86, MUTED, self.hud_tiny)
+
+    def _draw_kill_progress_box(self, state, x, y, width):
+        """Thanh tien trinh tieu diet quai theo thoi gian thuc (cap nhat tuc thi khi ha quai / Boss xuat hien)."""
+        cur_k, req_k = state.get_map_kill_progress()
+        if req_k <= 0:
+            return 0
+        box_h = 64
+        box = pygame.Rect(x, y, width, box_h)
+        kills_done = cur_k >= req_k
+        boss = getattr(state, "active_boss", None)
+        boss_alive = bool(state.boss_spawned) and boss is not None and boss.get("hp", 0) > 0
+        boss_dead = bool(state.boss_spawned) and (boss is None or boss.get("hp", 0) <= 0)
+        border_col = GREEN if boss_dead else (RED if boss_alive else (GOLD if kills_done else CYAN))
+        pygame.draw.rect(self.screen, (10, 16, 30), box, border_radius=7)
+        pygame.draw.rect(self.screen, border_col, box, 1, border_radius=7)
+        self.draw_text_fit(f"TIÊU DIỆT QUÁI: {cur_k}/{req_k}", x + 8, y + 6, width - 16, GREEN if kills_done else WHITE, self.hud_tiny_bold)
+        self.draw_bar(x + 8, y + 26, width - 16, 12, cur_k, req_k, GREEN if kills_done else ORANGE)
+        if boss_dead:
+            sub_txt, sub_col = "BOSS ĐÃ BỊ TIÊU DIỆT!", GREEN
+        elif boss_alive:
+            sub_txt, sub_col = f"BOSS: {boss.get('name', 'BOSS')}", RED
+        elif kills_done:
+            sub_txt, sub_col = "ĐỦ QUÁI — BOSS SẮP XUẤT HIỆN!", GOLD
+        else:
+            sub_txt, sub_col = f"Còn {max(0, req_k - cur_k)} quái để gọi Boss", MUTED
+        self.draw_text_fit(sub_txt, x + 8, y + 43, width - 16, sub_col, self.hud_tiny)
+        return box_h
 
     def _get_webcam_glow(self, w, h):
         key = (w, h)
@@ -2296,7 +2327,7 @@ class Renderer:
             dbox = pygame.Rect(vp.x + 60, vp.bottom - 148, vp.width - 120, 96)
             pygame.draw.rect(self.screen, (10, 22, 46), dbox, border_radius=12)
             pygame.draw.rect(self.screen, CYAN, dbox, 2, border_radius=12)
-            self.draw_text("KAEL – ALIEN HUNTER:", dbox.x + 18, dbox.y + 12, CYAN, self.small_bold)
+            self.draw_text("KAEL – HUNTER ALIEN:", dbox.x + 18, dbox.y + 12, CYAN, self.small_bold)
             self.draw_text(f'"{fc.get("hunter_line", "Kết thúc rồi!")}"', dbox.x + 18, dbox.y + 44, WHITE, self.font)
         elif st == 2:
             # Hieu ung 3D chieu sau Z-depth: vong phoi canh nghieng + tia nang luong tu xa lao toi
@@ -2453,7 +2484,7 @@ class Renderer:
     # ====================================================================
     def draw_home(self, state, mouse_pos=None):
         mp = mouse_pos or (-1, -1)
-        self.draw_center("KẺ SĂN ALIEN", 58, CYAN, self.title_font)
+        self.draw_center("HUNTER ALIEN", 58, CYAN, self.title_font)
         self.draw_center("DI SẢN HƯ VÔ • TỔ CHỨC AEGIS & TẬP ĐOÀN NOVA", 104, PURPLE, self.font)
 
         # Nhan vat chinh KAEL dung ben trai + bieu tuong 5 ky nang & 2 Boss moi
@@ -2501,7 +2532,7 @@ class Renderer:
 
     def draw_map_select(self, state, mouse_pos=None):
         mp = mouse_pos or (-1, -1)
-        self.draw_center("CHỌN MÀN CHƠI (6 KHU VỰC)", 68, CYAN, self.big_font)
+        self.draw_center("HUNTER ALIEN – CHỌN MÀN CHƠI (6 KHU VỰC)", 68, CYAN, self.big_font)
         self.draw_center("Màn 1: Thành phố • Màn 2: Hành tinh • Màn 3: Pháo đài • Màn 4: Hắc Ảnh • Màn 5: Vương Chủ • Màn 6: Huấn Luyện", 114, MUTED, self.small_font)
 
         icons = {1: "st_alien_grunt", 2: "st_alien_runner", 3: "st_alien_tank", 4: "boss_shadow_overlord", 5: "boss_void_emperor", 6: "alien_hunter"}
@@ -2537,7 +2568,7 @@ class Renderer:
 
     def draw_settings(self, state, mouse_pos=None):
         mp = mouse_pos or (-1, -1)
-        self.draw_center("CÀI ĐẶT HỆ THỐNG", 90, CYAN, self.big_font)
+        self.draw_center("HUNTER ALIEN – CÀI ĐẶT HỆ THỐNG", 90, CYAN, self.big_font)
         if state.audio is not None:
             m_txt = "ÂM THANH: TẮT" if state.audio.muted else f"ÂM THANH: {int(round(state.audio.volume * 100))}%"
             self.draw_button(AUDIO_MUTE_BUTTON, m_txt, hovered=AUDIO_MUTE_BUTTON.collidepoint(mp))
@@ -2549,7 +2580,7 @@ class Renderer:
 
     def draw_achievements(self, state, mouse_pos=None):
         mp = mouse_pos or (-1, -1)
-        self.draw_center("THÀNH TÍCH CHIẾN DỊCH", 84, GOLD, self.big_font)
+        self.draw_center("HUNTER ALIEN – THÀNH TÍCH CHIẾN DỊCH", 84, GOLD, self.big_font)
         self.draw_center(f"Tổng quái tiêu diệt: {state.total_kills}  |  Màn hoàn thành: {len(state.completed_maps)}/5  |  Phi hành đoàn: {len(state.rescued_crew)}/4", 142, CYAN, self.font)
         y = 200
         for mid in range(1, 6):
@@ -2562,7 +2593,7 @@ class Renderer:
 
     def draw_crew_status(self, state, mouse_pos=None):
         mp = mouse_pos or (-1, -1)
-        self.draw_center("PHI HÀNH ĐOÀN & KHO VẬT PHẨM NHIỆM VỤ", 64, CYAN, self.big_font)
+        self.draw_center("HUNTER ALIEN – PHI HÀNH ĐOÀN & KHO VẬT PHẨM", 64, CYAN, self.big_font)
 
         self.draw_text("ĐỘI PHI HÀNH ĐOÀN HỖ TRỢ (LƯU QUA CÁC MÀN):", 74, 114, GOLD, self.small_bold)
         cw = 292
@@ -2603,7 +2634,7 @@ class Renderer:
         pygame.draw.rect(self.screen, GREEN, panel, 3, border_radius=16)
 
         smap = state.station_map
-        self.draw_center("HOÀN THÀNH NHIỆM VỤ MÀN CHƠI!", panel.y + 42, GREEN, self.big_font)
+        self.draw_center("HUNTER ALIEN – HOÀN THÀNH NHIỆM VỤ!", panel.y + 42, GREEN, self.big_font)
         self.draw_center(f"{smap.code} – {smap.name} ({smap.vn_name})", panel.y + 84, CYAN, self.font)
         self.draw_center("Tất cả mục tiêu nhiệm vụ, vật phẩm và giải cứu của khu vực đã hoàn tất 100%!", panel.y + 110, GOLD, self.tiny_bold)
 
@@ -2686,7 +2717,7 @@ class Renderer:
         panel = pygame.Rect(WIDTH // 2 - 240, 210, 480, 360)
         pygame.draw.rect(self.screen, (10, 18, 36), panel, border_radius=14)
         pygame.draw.rect(self.screen, CYAN, panel, 2, border_radius=14)
-        self.draw_center("TẠM DỪNG NHIỆM VỤ", panel.y + 42, CYAN, self.big_font)
+        self.draw_center("HUNTER ALIEN – TẠM DỪNG", panel.y + 42, CYAN, self.big_font)
         self.draw_center(f"{state.station_map.code} – {state.station_map.name}", panel.y + 84, GOLD, self.small_bold)
         self.draw_button(PAUSE_RESUME_BUTTON, "TIẾP TỤC [P]", hovered=PAUSE_RESUME_BUTTON.collidepoint(mp), accent=GREEN)
         self.draw_button(PAUSE_REPLAY_BUTTON, "CHƠI LẠI [R]", hovered=PAUSE_REPLAY_BUTTON.collidepoint(mp), accent=ORANGE)

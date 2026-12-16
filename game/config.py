@@ -19,7 +19,7 @@ RIGHT_TAB_RECTS = {
 }
 
 FPS = 60
-WINDOW_TITLE = "ALIEN HUNTER – ABANDONED SPACE STATION"
+WINDOW_TITLE = "HUNTER ALIEN"
 
 # ====================================================================
 # CAU HINH EASY MODE TAP TRUNG TAI MOT NOI (DE DIEU CHINH SAU NAY)
@@ -43,7 +43,7 @@ EASY_MODE_CONFIG = {
         "alien_runner": 0.75,             # Giam 25% HP
         "alien_tank": 0.80,               # Giam 20% HP
     },
-    "max_active_monsters": {1: 3, 2: 6, 3: 6},  # Giam so quai xuat hien cung luc, du nhip cho Man 2-3 (50 quai)
+    "max_active_monsters": {1: 3, 2: 6, 3: 6},  # Giam so quai xuat hien cung luc, du nhip cho Man 2 (15 quai) & Man 3 (20 quai)
     "monster_spawn_rest_ms": 2200,              # Co thoi gian nghi giua cac dot quai
     "monster_min_spawn_dist": 260.0,            # Khong bao gio tao quai ngay sat nguoi choi
     # 3. Tang kha nang tan cong nguoi choi (+30% toc do ban Plasma)
@@ -67,14 +67,14 @@ EASY_MODE_CONFIG = {
             "boss": "commander",
         },
         2: {
-            "kills": {"alien_runner": 50},
+            "kills": {"alien_runner": 15},
             "items": {"energy_cell": 1, "repair_component": 1},
             "repairs": ["power_grid"],
             "rescue": ["engineer", "medical_officer"],
             "boss": "mutant_king",
         },
         3: {
-            "kills": {"alien_tank": 50},
+            "kills": {"alien_tank": 20},
             "items": {"communication_device": 1, "navigation_chip": 1},
             "repairs": ["comms_array"],
             "rescue": ["scientist"],

@@ -1,5 +1,5 @@
 """
-Du lieu Ket Thuc dien anh cho ALIEN HUNTER – THE LAST SIGNAL (Nam 2297 – ECLIPSE-09).
+Du lieu Ket Thuc dien anh cho HUNTER ALIEN (Nam 2297 – ECLIPSE-09).
 """
 
 from game.config import CYAN, GOLD, GREEN, PURPLE, RED
@@ -7,7 +7,7 @@ from game.config import CYAN, GOLD, GREEN, PURPLE, RED
 ENDINGS = {
     "good": {
         "id": "good",
-        "tag": "NHIỆM VỤ HOÀN THÀNH – THE LAST SIGNAL",
+        "tag": "HUNTER ALIEN • NHIỆM VỤ HOÀN THÀNH",
         "title": "CÁNH CỔNG ĐẦU TIÊN SỤP ĐỔ",
         "subtitle": "THE OVERLORD ĐÃ BỊ TIÊU DIỆT • TRẠM ECLIPSE-09 ĐƯỢC PHONG TỎA",
         "color": GREEN,
@@ -20,7 +20,7 @@ ENDINGS = {
     },
     "secret": {
         "id": "secret",
-        "tag": "KẾT THÚC BÍ ẨN – PROJECT GENESIS",
+        "tag": "HUNTER ALIEN • KẾT THÚC BÍ ẨN – PROJECT GENESIS",
         "title": "TÍN HIỆU TỪ NGOÀI THIÊN HÀ",
         "subtitle": "GIẢI MÃ TOÀN BỘ 5 DỮ LIỆU BÍ MẬT ECLIPSE-09",
         "color": PURPLE,
@@ -28,12 +28,12 @@ ENDINGS = {
         "lines": [
             "Lời trăn trối của THE OVERLORD vang vọng trong khoang chỉ huy: 'Ngươi chỉ mới phá hủy cánh cổng đầu tiên...'",
             "Toàn bộ 5 tập tin bí mật từ The Watcher, Bio-Tyrant, Hive Queen và Genesis Core khớp lại thành một bản đồ sao dẫn tới 7 cánh cổng khác đang hoạt động ngoài hệ Mặt Trời.",
-            "KAEL khởi động lại lõi giáp Plasma, hướng mũi tàu về phía tín hiệu bí ẩn vừa xuất hiện — mở ra chương tiếp theo của ALIEN HUNTER.",
+            "KAEL khởi động lại lõi giáp Plasma, hướng mũi tàu về phía tín hiệu bí ẩn vừa xuất hiện — mở ra chương tiếp theo của HUNTER ALIEN.",
         ],
     },
     "bad": {
         "id": "bad",
-        "tag": "NHIỆM VỤ THẤT BẠI",
+        "tag": "HUNTER ALIEN • NHIỆM VỤ THẤT BẠI",
         "title": "TÍN HIỆU TẮT LỊM TRÊN ECLIPSE-09",
         "subtitle": "CÁNH CỔNG XÂM LƯỢC ĐÃ MỞ HOÀN TOÀN",
         "color": RED,

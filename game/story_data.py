@@ -1,12 +1,12 @@
 """
-Cot truyen chinh thuc cua KẺ SĂN ALIEN – DI SẢN HƯ VÔ (Anime 2D Sci-fi Action):
+Cot truyen chinh thuc cua HUNTER ALIEN (Anime 2D Sci-fi Action):
 - The gioi: Sau tham hoa Sector-7 do Tap doan NOVA mo cong khong gian khai thac Nguon Nang Luong Hu Vo.
 - Nhan vat chinh: KAEL, chien binh tinh nhue cua to chuc AEGIS.
 - 6 Man choi lien ket chat che tu Thanh Pho Sup Do -> Hanh Tinh Nhiem Doc -> Phao Dai Alien
   -> Lanh Dia Hac Anh -> Vuong Quoc Hu Vo -> Phong Huan Luyen Doc Lap.
 """
 
-STORY_TITLE = "ALIEN HUNTER – THE LAST SIGNAL"
+STORY_TITLE = "HUNTER ALIEN"
 
 STAGE_STORIES = {
     1: {
@@ -67,7 +67,7 @@ STAGE_STORIES = {
 
 STORY_CHAPTERS = {
     "prologue": {
-        "title": "ALIEN HUNTER – THE LAST SIGNAL",
+        "title": "HUNTER ALIEN",
         "subtitle": "NĂM 2297 • TRẠM NGHIÊN CỨU ECLIPSE-09 • DỰ ÁN MẬT GENESIS",
         "final_button_label": "VÀO TRANG CHỦ [ENTER]",
         "slides": [
@@ -202,7 +202,7 @@ STORY_CHAPTERS = {
         ],
     },
     "ending": {
-        "title": "KẺ SĂN ALIEN – DI SẢN HƯ VÔ",
+        "title": "HUNTER ALIEN",
         "subtitle": "HỒI KẾT CỦA CHIẾN DỊCH AEGIS",
         "slides": [
             (

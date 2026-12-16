@@ -1,5 +1,5 @@
 """
-File khoi chay chinh cua game ALIEN HUNTER - ABANDONED SPACE STATION.
+File khoi chay chinh cua game HUNTER ALIEN.
 Chay bang lenh: python ke_san_alien.py
 """
 

@@ -243,7 +243,7 @@ def _build_map_2_data():
         {"name": "KHU CỨU HỘ", "center": _tile_center(27, 8), "color": (255, 210, 78)},
     ]
 
-    # 50 Alien Runner cho Man 2 (phan bo tren cac diem hop le da kiem tra)
+    # 15 Alien Runner cho Man 2 (phan bo tren cac diem hop le da kiem tra)
     _base_m2_pts = [
         _tile_center(12, 9),
         _tile_center(19, 10),
@@ -257,7 +257,7 @@ def _build_map_2_data():
         _tile_center(18, 14),
         _tile_center(4, 13),
     ]
-    spawns_monsters = [("alien_runner", _base_m2_pts[i % len(_base_m2_pts)]) for i in range(50)]
+    spawns_monsters = [("alien_runner", _base_m2_pts[i % len(_base_m2_pts)]) for i in range(15)]
 
     map_items = [
         {"id": "m2_cell1", "item_id": "energy_cell", "pos": _tile_center(3, 13), "room": "Phòng Máy Phát Điện"},
@@ -312,7 +312,7 @@ def _build_map_2_data():
         "terminals": terminals,
         "crew_pods": crew_pods,
         "objectives": EASY_MODE_CONFIG["map_objectives"][2],
-        "briefing": "MÀN 2 – BIOLOGICAL NIGHTMARE: Dọn sạch 50 quái thường để ép Boss BIO-TYRANT xuất hiện!",
+        "briefing": "MÀN 2 – BIOLOGICAL NIGHTMARE: Dọn sạch 15 quái thường để ép Boss BIO-TYRANT xuất hiện!",
     }
 
 
@@ -384,7 +384,7 @@ def _build_map_3_data():
         {"name": "KHU GIẢI CỨU CUỐI", "center": _tile_center(27, 8), "color": (255, 210, 78)},
     ]
 
-    # 50 Alien Tank cho Man 3 (phan bo tren cac diem hop le da kiem tra)
+    # 20 Alien Tank cho Man 3 (phan bo tren cac diem hop le da kiem tra)
     _base_m3_pts = [
         _tile_center(4, 14),
         _tile_center(15, 5),
@@ -400,7 +400,7 @@ def _build_map_3_data():
         _tile_center(20, 5),
         _tile_center(16, 10),
     ]
-    spawns_monsters = [("alien_tank", _base_m3_pts[i % len(_base_m3_pts)]) for i in range(50)]
+    spawns_monsters = [("alien_tank", _base_m3_pts[i % len(_base_m3_pts)]) for i in range(20)]
 
     map_items = [
         {"id": "m3_comm", "item_id": "communication_device", "pos": _tile_center(22, 3), "room": "Phòng Chỉ Huy"},
@@ -448,7 +448,7 @@ def _build_map_3_data():
         "terminals": terminals,
         "crew_pods": crew_pods,
         "objectives": EASY_MODE_CONFIG["map_objectives"][3],
-        "briefing": "MÀN 3 – THE ALIEN HIVE: Dọn sạch 50 quái thường để ép Boss HIVE QUEEN xuất hiện!",
+        "briefing": "MÀN 3 – THE ALIEN HIVE: Dọn sạch 20 quái thường để ép Boss HIVE QUEEN xuất hiện!",
     }
 
 
@@ -572,13 +572,13 @@ MAP_META = {
     2: {
         "name": "BIOLOGICAL NIGHTMARE",
         "vn_name": "PHÒNG THÍ NGHIỆM SINH HỌC",
-        "summary": "2500x4000 • 50 Quái • Boss: BIO-TYRANT",
+        "summary": "2500x4000 • 15 Quái • Boss: BIO-TYRANT",
         "accent": (64, 238, 148),
     },
     3: {
         "name": "THE ALIEN HIVE",
         "vn_name": "TỔ ALIEN KHỔNG LỒ",
-        "summary": "3000x4500 • 50 Quái • Boss: HIVE QUEEN",
+        "summary": "3000x4500 • 20 Quái • Boss: HIVE QUEEN",
         "accent": (176, 86, 255),
     },
     4: {

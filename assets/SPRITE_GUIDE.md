@@ -1,4 +1,4 @@
-# SPRITE SHEET & RESOURCE GUIDE — KẺ SĂN ALIEN
+# SPRITE SHEET & RESOURCE GUIDE — HUNTER ALIEN
 
 | Đường dẫn Sprite Sheet | Hàng (Rows) | Cột (Cols) | Kích thước Frame |
 |---|---:|---:|---|

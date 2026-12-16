@@ -1,5 +1,5 @@
 """
-Ho so nhan vat chinh thuc cua KẺ SĂN ALIEN – DI SẢN HƯ VÔ:
+Ho so nhan vat chinh thuc cua HUNTER ALIEN:
 - KAEL (Nhan vat chinh - Chien binh tinh nhue to chuc AEGIS)
 - Cac thanh vien to chuc AEGIS (Commander Sera, Dr. Veyra, Tech-Officer Ren, Vanguard Lyra)
 - Nguoi dung dau Tap doan NOVA (Director Viktor Vance)
@@ -14,7 +14,7 @@ CHARACTER_PROFILES = {
     "kael": {
         "id": "kael",
         "name": "KAEL",
-        "title": "Chiến Binh Đặc Nhiệm AEGIS • Kẻ Săn Alien",
+        "title": "Chiến Binh Đặc Nhiệm AEGIS • Hunter Alien",
         "faction": "AEGIS",
         "portrait": "alien_hunter",
         "color": CYAN,

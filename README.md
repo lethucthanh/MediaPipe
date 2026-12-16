@@ -1,4 +1,4 @@
-# ALIEN HUNTER – ABANDONED SPACE STATION
+# HUNTER ALIEN
 
 Game hành động khoa học viễn tưởng 2D bằng **Python + Pygame + OpenCV + MediaPipe** (Hands & Tasks Object Detector), lấy bối cảnh năm 2158 trên một trạm nghiên cứu không gian bị bỏ hoang và xâm nhập bởi sinh vật ngoài hành tinh.
 

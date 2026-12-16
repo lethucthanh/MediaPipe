@@ -1,5 +1,5 @@
 ====================================================================
-HƯỚNG DẪN CHƠI — ALIEN HUNTER: ABANDONED SPACE STATION (NĂM 2158)
+HƯỚNG DẪN CHƠI — HUNTER ALIEN (NĂM 2158)
 ====================================================================
 
 1. KHỞI CHẠY GAME
@@ -7,7 +7,7 @@ HƯỚNG DẪN CHƠI — ALIEN HUNTER: ABANDONED SPACE STATION (NĂM 2158)
 
 2. CỐT TRUYỆN & MỤC TIÊU
    Năm 2158, trạm nghiên cứu không gian mất liên lạc sau cuộc xâm nhập của
-   sinh vật ngoài hành tinh. Bạn là chiến binh ALIEN HUNTER thực hiện sứ mệnh:
+   sinh vật ngoài hành tinh. Bạn là chiến binh HUNTER ALIEN thực hiện sứ mệnh:
    - Khám phá 3 bản đồ: MAP 1 (Research Laboratory), MAP 2 (Power Control),
      MAP 3 (Command Center).
    - Tiêu diệt 3 loại quái vật: ALIEN GRUNT, ALIEN RUNNER, ALIEN TANK.
