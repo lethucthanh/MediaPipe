@@ -15,13 +15,13 @@
     "scientist"
   ],
   "inventory": {
-    "access_card": 2,
-    "energy_cell": 4,
+    "access_card": 3,
+    "energy_cell": 6,
     "repair_component": 1,
-    "data_module": 2,
-    "medical_kit": 1,
+    "data_module": 3,
+    "medical_kit": 2,
     "communication_device": 2,
-    "navigation_chip": 4
+    "navigation_chip": 6
   },
   "level_records": {
     "3": {
@@ -75,8 +75,8 @@
       "rescued": []
     }
   },
-  "play_mode": "player",
-  "total_kills": 105,
+  "play_mode": "ai",
+  "total_kills": 140,
   "total_scanned_items": 0,
   "has_seen_intro_story": true,
   "low_fx_mode": false
